@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Profile sync",
+    "description": "Sync DSH plugins, settings and persona through a private git repository. Save and pull from the dedicated Profile sync panel in the sidebar; API keys, sessions and memory stay on each machine."
+  }
+}

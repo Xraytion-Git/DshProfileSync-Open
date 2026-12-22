@@ -1,0 +1,13 @@
+- insert:
+    - id: profile-sync-open
+      name: dsh-profile-sync-open
+      config:
+        # 本地 git 检出目录。留空自动探测：优先安装的 plugin 所在仓库，再回退 ~/.dsh/profile-sync-repo
+        repoDir: ''
+        # 远端仓库地址（填你自己的私有仓库；这里只给通用占位示例）
+        remote: ''
+        branch: main
+        # 启动时自动拉取（只做快进合并，冲突则停手）
+        pullOnStart: true
+        # 额外不同步的依赖 id（可选；默认不排除任何插件）
+        extraExcludes: []

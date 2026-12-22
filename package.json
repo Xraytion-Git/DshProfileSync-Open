@@ -1,0 +1,61 @@
+{
+  "name": "dsh-profile-sync-open",
+  "version": "2.1.1",
+  "description": "Open-source DSH profile sync: plugins, settings and persona across your own machines through your private git repository.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "Xraytion-Git",
+  "homepage": "https://github.com/Xraytion-Git/DshProfileSync-Open#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Xraytion-Git/DshProfileSync-Open.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Xraytion-Git/DshProfileSync-Open/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "profile-sync",
+    "backup",
+    "git-sync"
+  ],
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  }
+}

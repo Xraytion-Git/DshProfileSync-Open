@@ -1,0 +1,4 @@
+# Normalize text files to LF so Windows and other platforms produce clean diffs.
+* text=auto eol=lf
+*.zip binary
+*.png binary
