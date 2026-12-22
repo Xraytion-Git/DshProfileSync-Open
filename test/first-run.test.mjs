@@ -78,6 +78,7 @@ try {
   assert.equal(first.ok, true, JSON.stringify(first))
   assert.equal(first.step, 'pushed')
   assert.match(first.message, /已保存并推送/)
+  assert.ok(!/To https:|HEAD -> main|HEAD -> HEAD/.test(first.message), 'success notice is friendly text, never raw git progress from stderr')
   const payload = path.join(repo, 'payload')
   assert.ok(fs.existsSync(payload), 'first save builds payload')
   assert.ok(!fs.existsSync(path.join(payload, '.credentials.yaml')), 'credentials stay local while option is off')
