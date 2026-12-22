@@ -16,7 +16,7 @@
 - 侧栏独立的「配置同步」面板：保存到仓库、从仓库拉取、查看待保存/可更新变化；切到其他页再回来保留状态，另有只读的「刷新状态」按钮。
 - 首次连接建立完整基线；以后复用本机检查点，只核对变化并写入有变化的文件，不整体重新初始化。
 - 拉取只做安全的快进合并；真实冲突才让你选本地或云端，不会悄悄覆盖本机独有内容。
-- 同步范围由自己仓库中的 `sync-blacklist.json` 管理，不内置个人黑名单。
+- 面板里的「插件同步范围」会动态列出本机已安装插件：勾选纳入同步，不勾选只留本机；不预置个人插件名单，范围保存在自己仓库的 `sync-blacklist.json` 中。
 - 凭据同步默认关闭；开启也只写入你自己的私有仓库。**永远不要把含真实密钥的同步仓库公开或发给别人。**
 - 不导出 `.git`、`node_modules`、会话记录或记忆库；每台机器的检查点留在本机。
 
@@ -32,12 +32,12 @@
 
 ### 1. 把发布包变成你自己的私有同步仓库
 
-从 [Releases](https://github.com/Xraytion-Git/DshProfileSync-Open/releases) 下载 `DshProfileSync-Open-2.1.1.zip`，解压到临时目录。里面是一层 `DshProfileSync-Open-2.1.1` 文件夹，根目录就是插件包（`package.json`、`lib/`、`LICENSE`）。
+从 [Releases](https://github.com/Xraytion-Git/DshProfileSync-Open/releases) 下载 `DshProfileSync-Open-2.1.2.zip`，解压到临时目录。里面是一层 `DshProfileSync-Open-2.1.2` 文件夹，根目录就是插件包（`package.json`、`lib/`、`LICENSE`）。
 
 ```powershell
 $Repo = "$env:USERPROFILE\.dsh\profile-sync-repo"
 if (Test-Path $Repo) { throw "目标目录已存在：$Repo，请先确认或改名，不要直接覆盖" }
-Move-Item "$env:USERPROFILE\.dsh\_dps-unpack\DshProfileSync-Open-2.1.1" $Repo
+Move-Item "$env:USERPROFILE\.dsh\_dps-unpack\DshProfileSync-Open-2.1.2" $Repo
 Set-Location $Repo
 
 # 换成你自己新建的空私有仓库地址；不要填本公开仓库或别人的仓库
@@ -47,7 +47,7 @@ git config user.name "你的名字"
 git config user.email "you@example.com"
 git remote add origin $RemoteUrl
 git add -A
-git commit -m "init: DshProfileSync-Open 2.1.1 private baseline"
+git commit -m "init: DshProfileSync-Open 2.1.2 private baseline"
 git push -u origin main
 ```
 

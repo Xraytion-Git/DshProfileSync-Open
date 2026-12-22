@@ -1,6 +1,6 @@
 {
   "name": "dsh-profile-sync-open",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Open-source DSH profile sync: plugins, settings and persona across your own machines through your private git repository.",
   "type": "module",
   "main": "./lib/index.js",
