@@ -97,4 +97,4 @@ console.log('PASS manual refresh forces full read-only recheck; next normal chec
 const clientSrc = fs.readFileSync(path.join(lib, 'client.js'), 'utf8')
 assert.match(clientSrc, /let PANEL_CACHE = null/); assert.match(clientSrc, /const saved = PANEL_CACHE/); assert.match(clientSrc, /PANEL_CACHE_TTL_MS = 30000/); assert.match(clientSrc, /if \(cached && Date\.now\(\) - cached\.fetchedAt < PANEL_CACHE_TTL_MS\) return/); assert.match(clientSrc, /refresh: '刷新状态'/); assert.match(clientSrc, /onClick: refreshStatus/); assert.match(clientSrc, /call\('\/status\?refresh=1'\)|statusPath = mode === 'manual' \? '\/status\?refresh=1'/); assert.match(clientSrc, /PANEL_CACHE = \{ \.\.\.\(prior \|\| \{\}\), state: st/)
 console.log('PASS client keeps snapshot across unmount, fresh tab switches make no request, explicit refresh button present')
-console.log('ALL INCREMENTAL 2.1.2 TESTS PASSED. sandbox:', root)
+console.log('ALL INCREMENTAL 2.1.4 TESTS PASSED. sandbox:', root)
