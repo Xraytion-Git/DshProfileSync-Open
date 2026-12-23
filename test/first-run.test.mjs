@@ -16,7 +16,7 @@ const prof = path.join(home, 'profiles', 'desktop')
 fs.mkdirSync(prof, { recursive: true })
 fs.mkdirSync(repo, { recursive: true })
 try {
-  assert.equal(pkg.version, '2.1.4')
+  assert.equal(pkg.version, '2.1.5')
   assert.ok(!pkg.files.includes('bin') && !pkg.files.includes('test'), 'only runtime files belong in the release-shaped copy')
   for (const entry of pkg.files) fs.cpSync(path.join(source, entry), path.join(repo, entry), { recursive: true })
   fs.copyFileSync(path.join(source, 'package.json'), path.join(repo, 'package.json'))
@@ -32,7 +32,7 @@ try {
   g(repo, ['config', 'user.email', 'netizen@example.invalid'])
   g(repo, ['remote', 'add', 'origin', bare])
   g(repo, ['add', '-A'])
-  g(repo, ['commit', '-m', 'init: DshProfileSync-Open 2.1.4 private baseline'])
+  g(repo, ['commit', '-m', 'init: DshProfileSync-Open 2.1.5 private baseline'])
   g(repo, ['push', '-u', 'origin', 'main'])
 
   const patch = [

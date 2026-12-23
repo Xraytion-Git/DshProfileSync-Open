@@ -13,7 +13,7 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 
 // ── published package surface ──
 assert.equal(pkg.name, 'dsh-profile-sync-open')
-assert.equal(pkg.version, '2.1.4')
+assert.equal(pkg.version, '2.1.5')
 assert.equal(pkg.license, 'MIT')
 assert.equal(pkg.private, undefined)
 assert.equal(pkg.bin, undefined)

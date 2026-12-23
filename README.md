@@ -4,6 +4,11 @@
 
 > 本仓库是非官方社区版本，不代表 DeepSeek 官方。这里发布的是**不处理加密文件的公开通用版**，与任何个人的私有同步仓库、凭据或数据无关。
 
+## 2.1.5 拉取增量更新与状态自动核对
+
+- **拉取不再清理本机独有插件**：`package.json` 与 `cordis.patch.yml` 采用同样的增量合并规则——云端 payload 携带的依赖与 bundles 覆盖/新增到本机，本机已有而云端没有的条目保留；不想同步的插件在面板「插件同步范围」里取消勾选即可。
+- **保存/拉取后自动核对状态**：每次提交或拉取都会清除本机增量状态缓存，并强制重新读取云端与本机状态，不必再手动点「刷新状态」才能看到最新提交。
+
 ## 2.1.4 修复了什么
 
 - **同版本重打的 tarball 会真正更新**：对 `file:` 引入的 `.tgz`，把归档的 SHA-512 与 pnpm 锁文件记录的 integrity 对账；内容变了或旧数据没有指纹，就移除后重装，并在重装后再核对摘要。内容未变时不会反复重装，普通目录链接插件不受影响。
@@ -37,12 +42,12 @@
 
 ### 1. 把发布包变成你自己的私有同步仓库
 
-从 [Releases](https://github.com/Xraytion-Git/DshProfileSync-Open/releases) 下载 `DshProfileSync-Open-2.1.4.zip`，解压到临时目录。里面是一层 `DshProfileSync-Open-2.1.4` 文件夹，根目录就是插件包（`package.json`、`lib/`、`LICENSE`）。
+从 [Releases](https://github.com/Xraytion-Git/DshProfileSync-Open/releases) 下载 `DshProfileSync-Open-2.1.5.zip`，解压到临时目录。里面是一层 `DshProfileSync-Open-2.1.5` 文件夹，根目录就是插件包（`package.json`、`lib/`、`LICENSE`）。
 
 ```powershell
 $Repo = "$env:USERPROFILE\.dsh\profile-sync-repo"
 if (Test-Path $Repo) { throw "目标目录已存在：$Repo，请先确认或改名，不要直接覆盖" }
-Move-Item "$env:USERPROFILE\.dsh\_dps-unpack\DshProfileSync-Open-2.1.4" $Repo
+Move-Item "$env:USERPROFILE\.dsh\_dps-unpack\DshProfileSync-Open-2.1.5" $Repo
 Set-Location $Repo
 
 # 换成你自己新建的空私有仓库地址；不要填本公开仓库或别人的仓库
